@@ -6,6 +6,7 @@ const path=decodeURIComponent(location.pathname);
 const qrMatch=path.match(/\/trail\/(\d{1,2})\/?$/);
 const windowMatch=path.match(/\/window\/(\d{1,2})\/?$/);
 const isDiscover=/^\/discover\/?$/.test(path);
+const isHowToTakePart=/^\/(how-to-take-part|take-part)\/?$/.test(path);
 const stop=windowMatch?stops.find(s=>s.id===Number(windowMatch[1])):qrMatch?stops.find(s=>s.qrId===Number(qrMatch[1])):null;
 const pad=n=>String(n).padStart(2,'0');
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -112,6 +113,16 @@ function renderDiscovery(){
  }).join('');
  root.innerHTML='<a class="backlink" href="/">← Back to the Christmas trail</a><section class="hero"><div class="lantern">✦</div><div class="eyebrow">Christmas in Hexham</div><h1>Discover more of <span>Hexham</span></h1><div class="rule"></div><p>Meet the independent businesses helping bring this year’s Christmas trail to life. Explore the windows, find their stories and enjoy discovering more of our town.</p></section><section class="story-card discovery-welcome"><div class="stop-kicker">Shop local · Eat local · Explore local</div><h2>Start with the trail businesses</h2><p>These are the 25 businesses taking part in this year’s Lost Spirit of Christmas window trail. Tap a name to see its window clue, story and little extra puzzle.</p><div class="theme-card discover-directory"><div class="stop-list">'+directory+'</div></div><p class="discovery-update">We’ll add more local places and experiences here as their details are confirmed.</p><a class="btn secondary" href="/">Return to the Christmas trail</a></section><div class="paper-note"><strong>Every visit makes a difference.</strong> Choosing to pop into a local independent business helps keep Hexham’s high street distinctive, welcoming and full of life.</div>';
 }
+function renderHowToTakePart(){
+ document.title='How to take part | The Lost Spirit of Christmas';
+ const pickupPoints=[
+  {name:'Nook',address:'11 Market Street, Hexham NE46 3NS',query:'Nook, 11 Market Street, Hexham NE46 3NS'},
+  {name:'Muro Lounge',address:'2–6 Fore Street, Hexham NE46 1ND',query:'Muro Lounge, 2-6 Fore Street, Hexham NE46 1ND'},
+  {name:'Lolla Mac',address:"13 St Mary's Chare, Hexham NE46 1NQ",query:"Lolla Mac, 13 St Mary's Chare, Hexham NE46 1NQ"}
+ ];
+ const points=pickupPoints.map(p=>'<article class="pickup-point"><h3>'+safe(p.name)+'</h3><p>'+safe(p.address)+'</p><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query)+'" target="_blank" rel="noopener">Find the pickup point</a></article>').join('');
+ root.innerHTML='<a class="backlink" href="/">← Back to the Christmas trail</a><section class="hero how-to-hero"><div class="lantern">✦</div><div class="eyebrow">The Lost Spirit of Christmas</div><h1>How to <span>take part</span></h1><div class="rule"></div><p>Explore Hexham this Christmas, discover 25 festive shop windows and help bring the Lost Spirit of Christmas back to town.</p></section><section class="story-card how-to-card"><div class="stop-kicker">Your trail starts here</div><h2>Pick up your paper trail</h2><p>Collect a paper trail sheet from any of the three pickup points below. Then head out into the town centre and look for the numbered Christmas trail posters in participating business windows.</p><div class="pickup-list">'+points+'</div><h2>What do I do?</h2><ol class="how-to-steps"><li><strong>Find the 25 windows.</strong> Use the paper trail to help you find each numbered poster around Hexham.</li><li><strong>Look closely and solve the clues.</strong> Each window has a festive clue. Write your answers on your paper trail sheet.</li><li><strong>Scan the QR codes if you like.</strong> Each one opens an extra page of the story, with a little interactive puzzle to enjoy. The paper trail is still your main guide.</li><li><strong>Put the message together.</strong> Collect all five parts of Hexham’s Christmas message and see what they reveal.</li></ol><p class="how-to-note">You can start at any window and explore at your own pace. Have fun, enjoy the displays and support the local businesses taking part.</p><a class="btn" href="/#trail-map">See the trail map</a><a class="btn secondary" href="/">Explore the windows</a></section><section class="hexham-more" aria-label="More Christmas in Hexham"><div class="hexham-more-kicker">While you’re here</div><p>Making a day of it? There’s more Christmas happening around Hexham.</p><div class="hexham-more-links"><a href="https://hexhamsanta.co.uk/whats-on" target="_blank" rel="noopener">See what’s on in Hexham <span aria-hidden="true">↗</span></a><a href="https://www.tickettailor.com/all-tickets-calendar/hexhamchristmasexperience/" target="_blank" rel="noopener">Book your visit with Santa <span aria-hidden="true">↗</span></a></div></section>';
+}
 function renderHome(){
  document.title='The Lost Spirit of Christmas | Hexham Christmas Trail';
  const done=completedPuzzles();
@@ -127,4 +138,5 @@ function renderStop(s){
  setupPuzzle(s);
 }
 document.body.classList.toggle('is-stop-page',Boolean(stop));
-if(isDiscover)renderDiscovery();else if(stop)renderStop(stop);else renderHome();
+document.body.classList.toggle('is-info-page',isHowToTakePart);
+if(isHowToTakePart)renderHowToTakePart();else if(isDiscover)renderDiscovery();else if(stop)renderStop(stop);else renderHome();
