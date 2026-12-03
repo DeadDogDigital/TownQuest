@@ -5,7 +5,8 @@ const root=document.getElementById('content');
 const path=decodeURIComponent(location.pathname);
 const qrMatch=path.match(/\/trail\/(\d{1,2})\/?$/);
 const windowMatch=path.match(/\/window\/(\d{1,2})\/?$/);
-const isDiscover=/^\/discover\/?$/.test(path);\nconst isHowToTakePart=/^\/(how-to-take-part|take-part)\/?$/.test(path);
+const isDiscover=/^\/discover\/?$/.test(path);
+const isHowToTakePart=/^\/(how-to-take-part|take-part)\/?$/.test(path);
 const stop=windowMatch?stops.find(s=>s.id===Number(windowMatch[1])):qrMatch?stops.find(s=>s.qrId===Number(qrMatch[1])):null;
 const pad=n=>String(n).padStart(2,'0');
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -137,4 +138,5 @@ function renderStop(s){
  setupPuzzle(s);
 }
 document.body.classList.toggle('is-stop-page',Boolean(stop));
-document.body.classList.toggle('is-info-page',isHowToTakePart);\nif(isHowToTakePart)renderHowToTakePart();else if(isDiscover)renderDiscovery();else if(stop)renderStop(stop);else renderHome();
+document.body.classList.toggle('is-info-page',isHowToTakePart);
+if(isHowToTakePart)renderHowToTakePart();else if(isDiscover)renderDiscovery();else if(stop)renderStop(stop);else renderHome();
