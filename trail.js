@@ -139,7 +139,8 @@ function trailDirectory(){
 function trailGroupsGuide(){
  return '<section class="trail-groups-guide"><div class="stop-kicker">How the answer sheet works</div><h2>Follow the five sets of numbers</h2><ol><li><strong>1–5 · Antique key:</strong> collect the five Christmas Past answers.</li><li><strong>6–10 · Golden heart:</strong> collect the five Christmas Present answers.</li><li><strong>11–15 · Bells:</strong> collect the five Christmas Together answers.</li><li><strong>16–20 · Holly:</strong> collect the five Hexham Christmas Message answers.</li><li><strong>21–25 · The final message:</strong> find the five words that complete the sentence at the bottom of the answer sheet.</li></ol><p class="how-to-note">The final sentence reads: “Love and Giving is the Spirit of Christmas.” Stops 21 to 25 provide the five words in order: Love, And, Giving, Spirit and Christmas.</p></section>';
 }
-\nfunction renderHome(){
+
+function renderHome(){
  document.title='The Lost Spirit of Christmas | Hexham Christmas Trail';
  const done=completedPuzzles();
  const windowList=stops.map(s=>'<a class="stop-link" href="/window/'+pad(s.id)+'"><span class="stop-no">'+pad(s.id)+'</span><span class="stop-name">'+safe(s.shop)+'</span><span class="stop-arrow">›</span></a>').join('');
