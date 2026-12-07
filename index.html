@@ -237,7 +237,23 @@ main{max-width:820px}
 .christmas-promos-compact .christmas-promo-grid p{font-size:12px;margin-bottom:9px}
 .christmas-promos-compact .christmas-promo-button{padding:8px 10px;font-size:11px}
 @media(max-width:520px){.christmas-promos{padding:15px 13px}.christmas-promo-grid{grid-template-columns:1fr}.christmas-promo-grid article{padding:15px}.christmas-promos-compact .christmas-promo-grid{grid-template-columns:1fr 1fr}.christmas-promos-compact .christmas-promo-grid article{padding:10px 9px}.christmas-promos-compact .christmas-promo-grid h3{font-size:15px}.christmas-promos-compact .christmas-promo-grid p{font-size:11px}}
-</style>
+
+/* Clear paper-map number to business matching */
+.paper-map-directory,.trail-groups-guide{margin:20px 0;padding:18px;background:#fffaf0;border:3px double #c9a45b;box-shadow:0 7px 22px #34271912}
+.paper-map-directory h2,.trail-groups-guide h2{font:600 23px 'Playfair Display',Georgia,serif;color:#193d2e;margin:5px 0 7px}
+.paper-map-directory>p,.trail-groups-guide>p{font:13px/1.55 Georgia,serif;color:#625b4f;margin:0 0 13px}
+.paper-map-list{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.paper-map-row{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-areas:"number business" "number address";align-items:center;gap:2px 9px;padding:9px 2px;border-bottom:1px dotted #d9c9aa;color:#29251f;text-decoration:none;min-width:0}
+.paper-map-row:focus-visible{outline:2px solid #b88b3e;outline-offset:2px}
+.paper-map-number{grid-area:number;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7f2928;color:#fff9ec;font:600 12px Georgia,serif}
+.paper-map-business{grid-area:business;font:600 13px Georgia,serif;color:#193d2e;overflow-wrap:anywhere}
+.paper-map-address{grid-area:address;font:11px/1.35 Georgia,serif;color:#766b59;overflow-wrap:anywhere}
+.paper-map-arrow{display:none}
+.trail-groups-guide ol{padding-left:22px;margin:10px 0 14px;font:13px/1.65 Georgia,serif;color:#29251f}
+.trail-groups-guide li{padding:0 0 7px 3px}
+.trail-groups-guide li strong{color:#193d2e}
+@media(max-width:520px){.paper-map-directory,.trail-groups-guide{padding:14px 12px}.paper-map-list{grid-template-columns:1fr}.paper-map-row{padding:8px 2px}.paper-map-business{font-size:13px}.paper-map-address{font-size:11px}}
+\n</style>
 </head>
 <body>
 <div class="atmosphere" id="atmosphere" aria-hidden="true"></div>
